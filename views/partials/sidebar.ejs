@@ -1,0 +1,24 @@
+<aside class="sidebar">
+  <% if (profile.photo) { %>
+    <img class="avatar" src="<%= profile.photo %>" alt="<%= profile.name %>">
+  <% } else { %>
+    <div class="avatar" aria-hidden="true"><%= profile.name.split(' ').map(w => w[0]).join('').slice(0, 2) %></div>
+  <% } %>
+  <h2><%= profile.name %></h2>
+  <p class="muted"><%= profile.handle %></p>
+
+  <div class="socials">
+    <% profile.socials.forEach(s => { %>
+      <a href="<%= s.url %>" aria-label="<%= s.label %>" title="<%= s.label %>"><%= s.short %></a>
+    <% }) %>
+    <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+
+  <nav>
+    <% ['Home', 'Projects', 'Services', 'About', 'Testimonials', 'Contact'].forEach((item, i) => { %>
+      <a href="#<%= item.toLowerCase() %>" class="<%= i === 0 ? 'active' : '' %>"><%- include('icon', { name: item.toLowerCase() }) %><%= item %></a>
+    <% }) %>
+  </nav>
+
+  <p class="muted small">© <%= new Date().getFullYear() %> <%= profile.name %></p>
+</aside>
