@@ -1,93 +1,196 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= profile.name %> | Portfolio</title>
+  <title>
+    <%= profile.name %> | Portfolio
+  </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/extras.css">
 </head>
+
 <body>
-<div class="glow" aria-hidden="true"></div>
-<%- include('partials/sidebar') %>
+  <div class="glow" aria-hidden="true"></div>
+  <%- include('partials/sidebar') %>
 
-<main>
-  <header id="home">
-    <div>
-      <% const parts = hero.title.match(/[^.!?]+[.!?]*/g) || [hero.title]; %>
-      <h1><% parts.forEach((part, i) => { %><span class="<%= i && i === parts.length - 1 ? 'grad' : '' %>"><%= part.trim() %></span> <% }) %></h1>
-      <p class="muted"><%= hero.subtitle %></p>
-    </div>
-    <a class="btn" href="#contact">Get in touch ↗</a>
-  </header>
-
-  <section class="tools">
-    <div><small>DAILY DRIVERS</small><strong>Tools I work with</strong></div>
-    <div class="marquee">
-      <% [0, 1].forEach(copy => { %><ul <%- copy ? 'aria-hidden="true"' : '' %>><% tools.forEach(t => { %><li><%= t %></li><% }) %></ul><% }) %>
-    </div>
-  </section>
-
-  <div class="grid">
-    <section class="card wide" id="projects">
-      <h3><span><%- include('partials/icon', { name: 'projects' }) %></span>Projects</h3>
-      <p class="muted">Things I built to solve real problems.</p>
-      <div class="projects">
-        <% projects.forEach(p => { %>
-          <a class="item" href="<%= p.url %>">
-            <% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %> preview"><% } %>
-            <b><%= p.title %></b>
-            <span class="muted"><%= p.desc %></span>
-            <em><%= p.tags %></em>
-          </a>
-        <% }) %>
-      </div>
-    </section>
-
-    <section class="card" id="about">
-      <h3><span><%- include('partials/icon', { name: 'about' }) %></span>About</h3>
-      <img class="art" src="/img/about.svg" alt="Illustration of a developer at a laptop">
-      <p><%= about %></p>
-    </section>
-
-    <section class="card">
-      <h3><span><%- include('partials/icon', { name: 'builds' }) %></span>Builds</h3>
-      <ul class="chips"><% builds.forEach(b => { %><li><%= b %></li><% }) %></ul>
-    </section>
-
-    <section class="card">
-      <h3><span><%- include('partials/icon', { name: 'credentials' }) %></span>Credentials</h3>
-      <img class="badge" src="/img/badge.svg" alt="">
-      <ul class="rows"><% credentials.forEach(c => { %><li><%= c %></li><% }) %></ul>
-    </section>
-
-    <section class="card" id="services">
-      <h3><span><%- include('partials/icon', { name: 'services' }) %></span>Services</h3>
-      <ol class="rows"><% services.forEach((s, i) => { %><li><%= s %><span><%= String(i + 1).padStart(2, '0') %></span></li><% }) %></ol>
-    </section>
-
-    <section class="card full" id="testimonials">
-      <h3><span><%- include('partials/icon', { name: 'testimonials' }) %></span>Testimonials</h3>
-      <% if (testimonials.length === 0) { %>
-        <p class="muted">No testimonials yet.</p>
-      <% } else { %>
-        <div class="projects">
-          <% testimonials.forEach(t => { %>
-            <blockquote class="item"><span><%= t.quote %></span><b><%= t.name %></b><em><%= t.role %></em></blockquote>
-          <% }) %>
+    <main>
+      <header id="home">
+        <div>
+          <% const parts=hero.title.match(/[^.!?]+[.!?]*/g) || [hero.title]; %>
+            <h1>
+              <% parts.forEach((part, i)=> { %><span class="<%= i && i === parts.length - 1 ? 'grad' : '' %>">
+                  <%= part.trim() %>
+                </span>
+                <% }) %>
+            </h1>
+            <p class="muted">
+              <%= hero.subtitle %>
+            </p>
         </div>
-      <% } %>
-    </section>
+        <a class="btn" href="#contact">Get in touch ↗</a>
+      </header>
 
-    <section class="card full cta" id="contact">
-      <h3><span><%- include('partials/icon', { name: 'contact' }) %></span>Contact</h3>
-      <h2>Have a project in mind?</h2>
-      <p>Tell me what you need and let's build it together.</p>
-      <a class="btn" href="mailto:<%= profile.email %>"><%= profile.email %> ↗</a>
-    </section>
-  </div>
-</main>
-<script src="/main.js"></script>
+      <section class="tools">
+        <div><small>DAILY DRIVERS</small><strong>Tools I work with</strong></div>
+        <div class="marquee">
+          <% [0, 1].forEach(copy=> { %><ul <%- copy ? 'aria-hidden="true"' : '' %>><% tools.forEach(t=> { %><li>
+                  <%= t %>
+                </li>
+                <% }) %>
+            </ul>
+            <% }) %>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card wide" id="projects">
+          <h3><span><%- include('partials/icon', { name: 'projects' }) %></span>Projects</h3>
+          <p class="muted">Things I built to solve real problems.</p>
+          <div class="projects">
+            <% projects.forEach(p=> { %>
+              <a class="item" href="<%= p.url %>">
+                <% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %> preview">
+                  <% } %>
+                    <b>
+                      <%= p.title %>
+                    </b>
+                    <span class="muted">
+                      <%= p.desc %>
+                    </span>
+                    <em>
+                      <%= p.tags %>
+                    </em>
+              </a>
+              <% }) %>
+          </div>
+        </section>
+
+        <section class="card" id="about">
+          <h3><span><%- include('partials/icon', { name: 'about' }) %></span>About</h3>
+          <img class="art" src="/img/abt.jpg" alt="Illustration of a developer at a laptop">
+          <p>
+            <%= about %>
+          </p>
+        </section>
+
+        <section class="card">
+          <h3><span><%- include('partials/icon', { name: 'builds' }) %></span>Builds</h3>
+          <ul class="chips">
+            <% builds.forEach(b=> { %><li>
+                <%= b %>
+              </li>
+              <% }) %>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3><span><%- include('partials/icon', { name: 'process' }) %></span>How I work</h3>
+          <ol class="rows">
+            <% process.forEach((s, i)=> { %><li>
+                <%= s %><span>
+                    <%= String(i + 1).padStart(2, '0' ) %>
+                  </span>
+              </li>
+              <% }) %>
+          </ol>
+        </section>
+
+        <section class="card" id="services">
+          <h3><span><%- include('partials/icon', { name: 'services' }) %></span>Services</h3>
+          <ol class="rows">
+            <% services.forEach((s, i)=> { %><li>
+                <%= s %><span>
+                    <%= String(i + 1).padStart(2, '0' ) %>
+                  </span>
+              </li>
+              <% }) %>
+          </ol>
+        </section>
+
+
+        <section class="card full" id="education">
+          <h3>
+            <span><%- include('partials/icon', { name: 'education' }) %></span>
+            Education
+          </h3>
+
+          <div class="projects">
+            <div class="item">
+              <b>Philippine Advent College</b>
+              <em>Bachelor of Science in Information Technology (BSIT)</em>
+              <span class="muted">College</span>
+            </div>
+            <div class="item">
+              <b>Bartolome Lira Sr National High School</b>
+              <em>TVL-ICT – Computer Systems Servicing (CSS)</em>
+              <span class="muted">Senior High School</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card full cta" id="contact">
+          <div class="cta-main">
+            <h1>Contact</h1>
+            <p class="avail"><i></i>Available for new projects</p>
+            <h2>Have a project in mind?<br><span>Let's build it together.</span></h2>
+            <p class="lead">Tell me what you need and I will reply within one business day with ideas and a clear plan.
+            </p>
+            <div class="cta-actions">
+              <a class="btn" href="mailto:<%= profile.email %>">Send an email ↗</a>
+              <button class="btn ghost" type="button" id="copy-email" data-email="<%= profile.email %>">Copy
+                email</button>
+            </div>
+            <ul class="cta-socials">
+              <% profile.socials.forEach(sc=> { %><li><a href="<%= sc.url %>">
+                    <%= sc.label %> ↗
+                  </a></li>
+                <% }) %>
+            </ul>
+          </div>
+          <form class="cta-form" id="contact-form" novalidate>
+            <div class="form-head">
+              <p class="form-title">Send a message</p>
+              <p class="form-sub">I usually reply within one business day.</p>
+            </div>
+            <div class="topics" role="group" aria-label="What do you need?">
+              <% ['Website', 'Web app' , 'Automation' , 'Something else' ].forEach(t=> { %><button type="button"
+                  class="topic" data-topic="<%= t %>" aria-pressed="false">
+                  <%= t %>
+                </button>
+                <% }) %>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <%- include('partials/icon', { name: 'about' }) %>
+                  <input id="f-name" name="name" required maxlength="80" autocomplete="name" placeholder=" ">
+                  <label for="f-name">Your name</label>
+              </div>
+              <div class="field">
+                <%- include('partials/icon', { name: 'contact' }) %>
+                  <input id="f-email" name="email" type="email" required maxlength="120" autocomplete="email"
+                    placeholder=" ">
+                  <label for="f-email">Your email</label>
+              </div>
+            </div>
+            <div class="field area">
+              <%- include('partials/icon', { name: 'message' }) %>
+                <textarea id="f-message" name="message" rows="4" required maxlength="2000" placeholder=" "></textarea>
+                <label for="f-message">Tell me about your project</label>
+                <span class="count" aria-hidden="true">0 / 2000</span>
+            </div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="send" type="submit"><span>Send message</span><i aria-hidden="true">↗</i></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+      </div>
+    </main>
+    <script src="/main.js"></script>
 </body>
+
 </html>

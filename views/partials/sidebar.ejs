@@ -15,7 +15,7 @@
   </div>
 
   <nav>
-    <% ['Home', 'Projects', 'Services', 'About', 'Testimonials', 'Contact'].forEach((item, i) => { %>
+    <% ['Home', 'Projects', 'Services', 'About', 'Education', 'Contact'].forEach((item, i) => { %>
       <a href="#<%= item.toLowerCase() %>" class="<%= i === 0 ? 'active' : '' %>"><%- include('icon', { name: item.toLowerCase() }) %><%= item %></a>
     <% }) %>
   </nav>
